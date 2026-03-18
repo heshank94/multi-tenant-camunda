@@ -1,7 +1,7 @@
 identity:
   url: "http://localhost:8084"
   flags:
-    multi-tenancy: "false"
+    multi-tenancy: true
 
   authProvider:
     issuer-url: "http://${HOST}:18080/auth/realms/camunda-platform"

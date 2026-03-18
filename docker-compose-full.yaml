@@ -38,6 +38,15 @@ services:
       CAMUNDA_IDENTITY_AUDIENCE: orchestration-api
       # Resource limits
       JAVA_TOOL_OPTIONS: "-Xms512m -Xmx512m"
+
+      ZEEBE_BROKER_GATEWAY_SECURITY_AUTHENTICATION_MODE: identity
+      ZEEBE_GATEWAY_MULTITENANCY_ENABLED: true
+      CAMUNDA_TASKLIST_MULTITENANCY_ENABLED: true
+      CAMUNDA_OPERATE_MULTITENANCY_ENABLED: true
+
+      CAMUNDA_LOG_LEVEL: INFO
+      ES_LOG_LEVEL: ERROR
+
     env_file:
       - path: .env
         required: true
@@ -152,6 +161,14 @@ services:
       management.endpoints.web.exposure.include: health,configprops
       management.endpoint.health.probes.enabled: true
       MANAGEMENT_ENDPOINT_CONFIGPROPS_SHOW_VALUES: ALWAYS
+
+      MULTITENANCY_ENABLED: true
+      CAMUNDA_SECURITY_AUTHENTICATION_UNPROTECTED-API: false
+      CAMUNDA_SECURITY_AUTHORIZATIONS_ENABLED: true
+      CAMUNDA_SECURITY_MULTITENANCY_APIENABLED: true
+      CAMUNDA_SECURITY_MULTITENANCY_CHECKSENABLED: true
+
+  
     healthcheck:
       test: ["CMD", "wget", "-q", "--tries=1", "--spider", "http://localhost:8082/actuator/health"]
       interval: 5s
